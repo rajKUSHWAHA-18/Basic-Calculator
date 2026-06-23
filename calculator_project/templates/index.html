@@ -1,0 +1,224 @@
+<!--
+  index.html - Calculator Frontend
+  ==================================
+  This file defines the entire visual structure of the calculator.
+  All styling lives in static/style.css
+  All interactivity lives in static/script.js
+
+  Semantic HTML5 elements are used throughout (header, main, section, footer)
+  for better accessibility and SEO.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ── Character Set & Viewport ─────────────────────────────────────── -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── SEO Meta Tags ────────────────────────────────────────────────── -->
+  <meta name="description"
+        content="A modern, full-stack calculator built with Python Flask and JavaScript. Supports addition, subtraction, multiplication, division, modulus, and power operations." />
+  <meta name="keywords"
+        content="calculator, flask, python, javascript, web app" />
+  <meta name="author" content="Flask Calculator App" />
+
+  <title>Flask Calculator — Full-Stack Web App</title>
+
+  <!-- ── Google Fonts ─────────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+
+  <!-- ── App Stylesheet ───────────────────────────────────────────────── -->
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="light-mode" id="app-body">
+
+  <!-- ════════════════════════════════════════════════════════════════════ -->
+  <!--  HEADER                                                             -->
+  <!-- ════════════════════════════════════════════════════════════════════ -->
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <!-- App logo + title -->
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⚡</span>
+        <div class="brand-text">
+          <h1 class="brand-title">FlaskCalc</h1>
+          <p class="brand-subtitle">Powered by Python &amp; Flask</p>
+        </div>
+      </div>
+
+      <!-- Dark-mode toggle button -->
+      <button id="dark-mode-toggle"
+              class="icon-btn"
+              aria-label="Toggle dark mode"
+              title="Toggle dark / light mode">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════════════════════════════ -->
+  <!--  MAIN CONTENT                                                       -->
+  <!-- ════════════════════════════════════════════════════════════════════ -->
+  <main class="app-main" role="main">
+    <div class="layout-grid">
+
+      <!-- ── LEFT COLUMN: Calculator Card ──────────────────────────────── -->
+      <section class="card calculator-card" aria-label="Calculator">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="title-icon" aria-hidden="true">🔢</span>
+            Calculator
+          </h2>
+          <p class="card-description">
+            Enter two numbers, choose an operation, and hit <strong>Calculate</strong>.
+          </p>
+        </div>
+
+        <!-- ── Calculator Form ──────────────────────────────────────────── -->
+        <form id="calculator-form" novalidate aria-label="Calculation form">
+
+          <!-- Number inputs row -->
+          <div class="inputs-row">
+
+            <!-- First number -->
+            <div class="input-group">
+              <label class="input-label" for="num1">First Number</label>
+              <input
+                type="number"
+                id="num1"
+                name="num1"
+                class="input-field"
+                placeholder="e.g. 10"
+                step="any"
+                aria-required="true"
+                aria-describedby="num1-hint"
+              />
+              <span id="num1-hint" class="input-hint">Any real number</span>
+            </div>
+
+            <!-- Operation symbol badge (decorative) -->
+            <div class="op-badge" aria-hidden="true" id="op-badge">?</div>
+
+            <!-- Second number -->
+            <div class="input-group">
+              <label class="input-label" for="num2">Second Number</label>
+              <input
+                type="number"
+                id="num2"
+                name="num2"
+                class="input-field"
+                placeholder="e.g. 5"
+                step="any"
+                aria-required="true"
+                aria-describedby="num2-hint"
+              />
+              <span id="num2-hint" class="input-hint">Any real number</span>
+            </div>
+          </div>
+
+          <!-- Operation Selector -->
+          <div class="input-group">
+            <label class="input-label" for="operation">Operation</label>
+            <div class="select-wrapper">
+              <select id="operation" name="operation" class="input-field select-field"
+                      aria-required="true">
+                <option value=""   disabled selected>— Select an operation —</option>
+                <option value="+">➕  Addition       (num1 + num2)</option>
+                <option value="-">➖  Subtraction    (num1 − num2)</option>
+                <option value="*">✖️  Multiplication (num1 × num2)</option>
+                <option value="/">➗  Division       (num1 ÷ num2)</option>
+                <option value="%">🔢  Modulus        (num1 % num2)</option>
+                <option value="^">🔺  Power          (num1 ^ num2)</option>
+              </select>
+              <span class="select-arrow" aria-hidden="true">▾</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="btn-row">
+            <button type="submit" id="calculate-btn" class="btn btn-primary">
+              <span class="btn-icon" aria-hidden="true">⚡</span>
+              Calculate
+            </button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">
+              <span class="btn-icon" aria-hidden="true">🔄</span>
+              Reset
+            </button>
+          </div>
+        </form>
+
+        <!-- ── Loading Indicator (hidden by default) ──────────────────── -->
+        <div id="loading-indicator" class="loading-indicator" aria-live="polite" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <span>Calculating…</span>
+        </div>
+
+        <!-- ── Result Display (hidden by default) ─────────────────────── -->
+        <div id="result-section" class="result-section" aria-live="polite" hidden>
+          <div class="result-label">Result</div>
+          <div id="result-expression" class="result-expression"></div>
+          <div id="result-value" class="result-value"></div>
+        </div>
+
+        <!-- ── Error Message (hidden by default) ──────────────────────── -->
+        <div id="error-section" class="error-section" role="alert" aria-live="assertive" hidden>
+          <span class="error-icon" aria-hidden="true">⚠️</span>
+          <span id="error-message" class="error-text"></span>
+        </div>
+
+        <!-- Keyboard shortcuts hint -->
+        <p class="keyboard-hint" aria-label="Keyboard shortcuts">
+          <kbd>Enter</kbd> Calculate &nbsp;|&nbsp; <kbd>Esc</kbd> Reset
+        </p>
+      </section>
+
+      <!-- ── RIGHT COLUMN: History Card ────────────────────────────────── -->
+      <section class="card history-card" aria-label="Calculation history">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span class="title-icon" aria-hidden="true">📋</span>
+            History
+          </h2>
+          <button id="clear-history-btn"
+                  class="clear-btn"
+                  aria-label="Clear all history"
+                  title="Clear history">
+            Clear All
+          </button>
+        </div>
+
+        <!-- History list – items are injected by script.js -->
+        <div id="history-list" class="history-list" aria-label="Recent calculations">
+          <!-- Placeholder shown when there are no history items -->
+          <div id="history-empty" class="history-empty">
+            <span aria-hidden="true">📭</span>
+            <p>No calculations yet.</p>
+            <p class="history-empty-sub">Your recent calculations will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.layout-grid -->
+  </main>
+
+  <!-- ════════════════════════════════════════════════════════════════════ -->
+  <!--  FOOTER                                                             -->
+  <!-- ════════════════════════════════════════════════════════════════════ -->
+  <footer class="app-footer" role="contentinfo">
+    <p>
+      Built with
+      <span aria-label="love">❤️</span>
+      using
+      <strong>Python Flask</strong> &amp; <strong>Vanilla JS</strong>
+      &nbsp;·&nbsp;
+      History stored in <code>localStorage</code>
+    </p>
+  </footer>
+
+  <!-- ── App JavaScript (loaded at end of body for performance) ─────── -->
+  <script src="/static/script.js"></script>
+</body>
+</html>
